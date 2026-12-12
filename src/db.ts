@@ -167,7 +167,8 @@ export class MetricsStore {
 
     const metricRows = this.db
       .prepare(
-        `SELECT app_id, source, metric, SUM(value) AS value
+        `SELECT app_id, source, metric,
+           CASE WHEN metric = 'search_position' THEN AVG(value) ELSE SUM(value) END AS value
          FROM daily_metrics
          WHERE date >= ? AND date <= ?
          GROUP BY app_id, source, metric`,
@@ -198,6 +199,17 @@ export class MetricsStore {
       sourceMetrics[row.metric] = Number(row.value);
       appMetrics[row.source as SourceKind] = sourceMetrics;
       metrics.set(row.app_id, appMetrics);
+    }
+
+    // CTR нельзя суммировать по дням: это отношение, а не счётчик.
+    for (const appMetrics of metrics.values()) {
+      for (const source of ['gsc', 'webmaster'] as const) {
+        const sourceMetrics = appMetrics[source];
+        if (!sourceMetrics) continue;
+        const impressions = Number(sourceMetrics.search_impressions ?? 0);
+        const clicks = Number(sourceMetrics.search_clicks ?? 0);
+        sourceMetrics.search_ctr = impressions > 0 ? clicks / impressions : 0;
+      }
     }
 
     const series = new Map<string, SeriesPoint>();

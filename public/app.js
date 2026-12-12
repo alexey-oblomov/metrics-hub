@@ -10,9 +10,18 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: 'sh
 const els = {
   mode: $('#mode'),
   sync: $('#sync'),
+  periodLabel: $('#period-label'),
+  periodDays: $('#period-days'),
+  heroTotal: $('#hero-total'),
+  heroSpark: $('#hero-spark'),
   summary: $('#summary'),
+  chart: $('#chart'),
   status: $('#status'),
   updated: $('#updated'),
+  appsCount: $('#apps-count'),
+  avgVisits: $('#avg-visits'),
+  goalRate: $('#goal-rate'),
+  errorsTotal: $('#errors-total'),
   body: $('#apps-body'),
   modal: $('#modal'),
   modalTitle: $('#modal-title'),
@@ -82,27 +91,39 @@ function setStatus(text, isError = false) {
 function setLoading(isLoading) {
   state.loading = isLoading;
   els.sync.disabled = isLoading;
-  els.sync.textContent = isLoading ? 'Загрузка…' : 'Синхронизировать';
-  if (isLoading) setStatus('Загрузка…');
+  els.sync.textContent = isLoading ? 'SYNCING...' : 'SYNC NOW';
+  if (isLoading) setStatus('LOADING...');
+}
+
+function sparkline(series, color = '#FFB800') {
+  if (!series || series.length < 2) return '';
+  const width = 230;
+  const height = 54;
+  const max = Math.max(1, ...series.map((point) => n(point.metrikaVisits)));
+  const points = series
+    .map((point, index) => {
+      const x = (index * width) / Math.max(1, series.length - 1);
+      const y = height - (n(point.metrikaVisits) / max) * height;
+      return `${x},${y}`;
+    })
+    .join(' ');
+  return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" /></svg>`;
 }
 
 function renderSummary(data) {
   const totals = data.totals;
-  const cards = [
-    { label: 'Приложений', value: int(totals.apps), hint: 'в конфиге' },
-    { label: 'Метрика', value: int(totals.metrikaVisits), hint: `визиты за ${data.days} дн.`, className: 'accent' },
-    { label: 'Umami', value: int(totals.umamiVisits), hint: `визиты за ${data.days} дн.`, className: 'blue' },
-    { label: 'Цели', value: int(totals.calcResult), hint: 'calc_result' },
-    { label: 'Поиск', value: int(totals.searchClicks), hint: 'клики GSC' },
+  const readouts = [
+    { label: 'UMAMI / VISITS', value: int(totals.umamiVisits), className: 'cyan' },
+    { label: 'CALC_RESULT', value: int(totals.calcResult), className: '' },
+    { label: 'GSC / CLICKS', value: int(totals.searchClicks), className: 'green' },
   ];
 
-  els.summary.innerHTML = cards
+  els.summary.innerHTML = readouts
     .map(
-      (card) => `
-        <div class="card ${card.className ?? ''}">
-          <div class="card-label">${card.label}</div>
-          <div class="card-value">${card.value}</div>
-          <div class="card-hint">${card.hint}</div>
+      (readout) => `
+        <div class="panel readout ${readout.className}">
+          <span class="readout-label">${readout.label}</span>
+          <strong>${readout.value}</strong>
         </div>`,
     )
     .join('');
@@ -110,7 +131,7 @@ function renderSummary(data) {
 
 function renderTable(data) {
   if (data.apps.length === 0) {
-    els.body.innerHTML = '<tr><td colspan="7" class="empty">Пока нет приложений в конфиге.</td></tr>';
+    els.body.innerHTML = '<tr><td colspan="6" class="empty">Пока нет приложений в конфиге.</td></tr>';
     return;
   }
 
@@ -119,18 +140,20 @@ function renderTable(data) {
       const metrika = app.metrics.metrika ?? {};
       const umami = app.metrics.umami ?? {};
       const gsc = app.metrics.gsc ?? {};
+      const errors = n(metrika.errors);
+      const statusClass = errors > 2 ? 'bad' : errors > 0 ? 'warn' : '';
       return `
         <tr data-app="${escapeHtml(app.id)}" tabindex="0" aria-label="Открыть ${escapeHtml(app.name)}">
-          <td>
-            <span class="app-name">${escapeHtml(app.name)}</span>
-            <span class="app-domain">${escapeHtml(app.domain)}</span>
+          <td class="name">
+            <i class="sig ${statusClass}"></i>
+            ${escapeHtml(app.name)}
+            <small>${escapeHtml(app.domain)}</small>
           </td>
-          <td class="num">${int(metrika.visits)}</td>
-          <td class="num">${int(umami.visits)}</td>
-          <td class="num">${int(metrika.calc_result)}</td>
-          <td class="num search">${int(gsc.search_clicks)}<small>${int(gsc.search_impressions)} показов</small></td>
-          <td class="num">${int(metrika.errors)}</td>
-          <td><span class="chip">${shortDate(app.lastSync?.slice(0, 10))}</span></td>
+          <td>${int(metrika.visits)}</td>
+          <td>${int(umami.visits)}</td>
+          <td>${int(metrika.calc_result)}</td>
+          <td class="search">${int(gsc.search_clicks)}<small>${int(gsc.search_impressions)} показов</small></td>
+          <td>${int(errors)}</td>
         </tr>`;
     })
     .join('');
@@ -150,16 +173,34 @@ function render() {
   const { data } = state;
   if (!data) return;
 
-  els.mode.textContent = data.mode === 'live' ? 'live' : 'демо';
-  els.mode.classList.toggle('live', data.mode === 'live');
+  const kalk = data.apps.find((app) => app.id === 'kalknalog') ?? data.apps[0];
+  const totals = data.totals;
+
+  els.mode.textContent = data.mode === 'live' ? 'LIVE' : 'DEMO';
+  els.mode.closest('.console-status')?.classList.toggle('live', data.mode === 'live');
   els.mode.title =
     data.mode === 'live' ? 'Реальные данные из API' : 'Демо-данные, API ещё не подключены';
+  els.periodLabel.textContent = `${data.days} DAY WINDOW`;
+  els.periodDays.textContent = data.days;
+  els.heroTotal.textContent = int(totals.metrikaVisits);
+  els.heroSpark.innerHTML = kalk ? sparkline(kalk.series) : '';
 
   renderSummary(data);
   renderTable(data);
 
-  setStatus(`Приложений: ${data.apps.length}. Период: ${data.days} дней`);
-  els.updated.textContent = `Обновлено ${dateTime(data.generatedAt)}`;
+  els.chart.innerHTML = kalk
+    ? renderChart(kalk.series, { width: 620, height: 190 })
+    : '<p class="empty">Нет данных за период.</p>';
+
+  els.appsCount.textContent = int(totals.apps);
+  els.avgVisits.textContent = int(totals.metrikaVisits / Math.max(1, data.days));
+  els.goalRate.textContent = totals.metrikaVisits
+    ? pct(totals.calcResult / totals.metrikaVisits)
+    : '0%';
+  els.errorsTotal.textContent = int(totals.errors);
+
+  setStatus(`${data.apps.length} UNITS / ${data.days} DAYS`);
+  els.updated.textContent = `GENERATED / ${dateTime(data.generatedAt)}`;
 }
 
 function formatValue(key, value) {
@@ -226,10 +267,10 @@ function openApp(id) {
   const gsc = app.metrics.gsc ?? {};
 
   els.modalCards.innerHTML = [
-    { label: 'Визиты', value: int(n(metrika.visits) + n(umami.visits)), hint: 'Метрика + Umami' },
-    { label: 'Цели', value: int(metrika.calc_result), hint: 'calc_result' },
-    { label: 'Поиск', value: int(gsc.search_clicks), hint: 'клики GSC' },
-    { label: 'Ошибки', value: int(metrika.errors), hint: 'js_error' },
+    { label: 'VISITS', value: int(n(metrika.visits) + n(umami.visits)), hint: 'METRIKA + UMAMI' },
+    { label: 'CALC_RESULT', value: int(metrika.calc_result), hint: 'GOALS' },
+    { label: 'SEARCH', value: int(gsc.search_clicks), hint: 'GSC CLICKS' },
+    { label: 'ERRORS', value: int(metrika.errors), hint: 'JS_ERROR' },
   ]
     .map(
       (card) => `
@@ -241,7 +282,7 @@ function openApp(id) {
     )
     .join('');
 
-  els.modalChart.innerHTML = renderChart(app.series);
+  els.modalChart.innerHTML = renderChart(app.series, { width: 780, height: 220 });
 
   const sourceCards = SOURCE_FIELDS.map((source) => {
     const metrics = app.metrics[source.key];
@@ -266,13 +307,13 @@ function closeModal() {
   document.body.style.overflow = '';
 }
 
-function renderChart(series) {
+function renderChart(series, options = {}) {
   if (!series || series.length < 2) {
     return '<p class="empty">Нет данных за период.</p>';
   }
 
-  const width = 780;
-  const height = 220;
+  const width = options.width ?? 780;
+  const height = options.height ?? 220;
   const padding = 28;
   const innerWidth = width - padding * 2;
   const innerHeight = height - padding * 2;
@@ -284,14 +325,14 @@ function renderChart(series) {
     .map((part) => {
       const value = Math.round(max * part);
       const lineY = y(value);
-      return `<line x1="${padding}" y1="${lineY}" x2="${width - padding}" y2="${lineY}" stroke="#cfc4b1" stroke-width="1" />
-        <text x="${padding - 8}" y="${lineY + 4}" fill="#6b6457" font-size="10" text-anchor="end">${int(value)}</text>`;
+      return `<line x1="${padding}" y1="${lineY}" x2="${width - padding}" y2="${lineY}" stroke="#1E3A5F" stroke-width="1" />
+        <text x="${padding - 8}" y="${lineY + 4}" fill="#4A6080" font-size="10" text-anchor="end">${int(value)}</text>`;
     })
     .join('');
 
   const lines = [
-    { key: 'metrikaVisits', color: '#b83a1c', label: 'Метрика' },
-    { key: 'umamiVisits', color: '#2348b8', label: 'Umami' },
+    { key: 'metrikaVisits', color: '#FFB800' },
+    { key: 'umamiVisits', color: '#00D4FF' },
   ]
     .map((line) => {
       const points = series.map((point, index) => `${x(index)},${y(point[line.key])}`).join(' ');
@@ -301,8 +342,8 @@ function renderChart(series) {
 
   const first = series[0].date;
   const last = series[series.length - 1].date;
-  const labels = `<text x="${padding}" y="${height - 8}" fill="#6b6457" font-size="10">${shortDate(first)}</text>
-    <text x="${width - padding}" y="${height - 8}" fill="#6b6457" font-size="10" text-anchor="end">${shortDate(last)}</text>`;
+  const labels = `<text x="${padding}" y="${height - 8}" fill="#4A6080" font-size="10">${shortDate(first)}</text>
+    <text x="${width - padding}" y="${height - 8}" fill="#4A6080" font-size="10" text-anchor="end">${shortDate(last)}</text>`;
 
   return `
     <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Визиты Метрики и Umami за период">
@@ -311,26 +352,26 @@ function renderChart(series) {
       ${labels}
     </svg>
     <div class="legend">
-      <span><i class="dot" style="background:#b83a1c"></i>Метрика</span>
-      <span><i class="dot" style="background:#2348b8"></i>Umami</span>
+      <span><i style="background:#FFB800"></i>Метрика</span>
+      <span><i style="background:#00D4FF"></i>Umami</span>
     </div>`;
 }
 
 async function syncNow() {
   if (state.loading) return;
   els.sync.disabled = true;
-  els.sync.textContent = 'Синхронизация…';
-  setStatus('Синхронизация…');
+  els.sync.textContent = 'SYNCING...';
+  setStatus('SYNCING...');
   try {
     const result = await api('/api/sync', { method: 'POST' });
     if (result.status !== 'ok') throw new Error(result.message || 'Синхронизация не удалась');
-    showToast(`Обновлено: ${int(result.rows)} строк`);
+    showToast(`SYNC COMPLETE / ${int(result.rows)} ROWS`);
     await load();
   } catch (error) {
-    setStatus(`Ошибка: ${error.message}`, true);
+    setStatus(`ERROR / ${error.message}`, true);
     showToast(error.message, true);
     els.sync.disabled = false;
-    els.sync.textContent = 'Синхронизировать';
+    els.sync.textContent = 'SYNC NOW';
   }
 }
 
@@ -341,9 +382,9 @@ async function load() {
     state.data = await api(`/api/overview?days=${state.days}`);
     render();
   } catch (error) {
-    setStatus(`Ошибка: ${error.message}`, true);
+    setStatus(`ERROR / ${error.message}`, true);
     els.summary.innerHTML = '';
-    els.body.innerHTML = `<tr><td colspan="7" class="empty">Не удалось загрузить данные.</td></tr>`;
+    els.body.innerHTML = `<tr><td colspan="6" class="empty">Не удалось загрузить данные.</td></tr>`;
   } finally {
     setLoading(false);
   }

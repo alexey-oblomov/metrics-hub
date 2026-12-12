@@ -79,6 +79,28 @@ describe('MetricsStore', () => {
     store.close();
   });
 
+  it('CTR пересчитывается как отношение, позиция усредняется', () => {
+    const store = new MetricsStore();
+    store.upsertApps(apps);
+    store.replaceMetrics([
+      { appId: 'two', source: 'gsc', date: '2026-12-11', metric: 'search_clicks', value: 10 },
+      { appId: 'two', source: 'gsc', date: '2026-12-11', metric: 'search_impressions', value: 100 },
+      { appId: 'two', source: 'gsc', date: '2026-12-11', metric: 'search_ctr', value: 0.1 },
+      { appId: 'two', source: 'gsc', date: '2026-12-11', metric: 'search_position', value: 10 },
+      { appId: 'two', source: 'gsc', date: '2026-12-12', metric: 'search_clicks', value: 30 },
+      { appId: 'two', source: 'gsc', date: '2026-12-12', metric: 'search_impressions', value: 100 },
+      { appId: 'two', source: 'gsc', date: '2026-12-12', metric: 'search_ctr', value: 0.3 },
+      { appId: 'two', source: 'gsc', date: '2026-12-12', metric: 'search_position', value: 20 },
+    ]);
+
+    const app = store.overview(2, 'mock', END).apps.find((item) => item.id === 'two');
+    assert.equal(app?.metrics.gsc?.search_clicks, 40);
+    assert.equal(app?.metrics.gsc?.search_impressions, 200);
+    assert.equal(app?.metrics.gsc?.search_ctr, 0.2);
+    assert.equal(app?.metrics.gsc?.search_position, 15);
+    store.close();
+  });
+
   it('пишет и читает sync_runs', () => {
     const store = seededStore();
     const id = store.startSync('mock');
