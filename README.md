@@ -1,5 +1,7 @@
 # metrics-hub
 
+[![CI](https://github.com/alexey-oblomov/metrics-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/alexey-oblomov/metrics-hub/actions/workflows/ci.yml)
+
 Сводный дашборд метрик для приложений «Сто проектов». Один экран вместо кабинетов Метрики, Umami и Search Console.
 
 ![Дашборд](docs/dashboard.png)
