@@ -2,13 +2,15 @@
 
 Сводный дашборд метрик для приложений «Сто проектов». Один экран вместо кабинетов Метрики, Umami и Search Console.
 
+![Дашборд](docs/dashboard.png)
+
 ## Запуск
 
 ```powershell
-npm install
-npm run typecheck
-npm test
-npm start
+pnpm install
+pnpm run typecheck
+pnpm test
+pnpm start
 ```
 
 Открыть `http://127.0.0.1:4310`.

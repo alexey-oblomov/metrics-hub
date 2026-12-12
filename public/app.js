@@ -284,14 +284,14 @@ function renderChart(series) {
     .map((part) => {
       const value = Math.round(max * part);
       const lineY = y(value);
-      return `<line x1="${padding}" y1="${lineY}" x2="${width - padding}" y2="${lineY}" stroke="#1e2b45" stroke-width="1" />
-        <text x="${padding - 8}" y="${lineY + 4}" fill="#8fa0b8" font-size="10" text-anchor="end">${int(value)}</text>`;
+      return `<line x1="${padding}" y1="${lineY}" x2="${width - padding}" y2="${lineY}" stroke="#cfc4b1" stroke-width="1" />
+        <text x="${padding - 8}" y="${lineY + 4}" fill="#6b6457" font-size="10" text-anchor="end">${int(value)}</text>`;
     })
     .join('');
 
   const lines = [
-    { key: 'metrikaVisits', color: '#5eead4', label: 'Метрика' },
-    { key: 'umamiVisits', color: '#93c5fd', label: 'Umami' },
+    { key: 'metrikaVisits', color: '#b83a1c', label: 'Метрика' },
+    { key: 'umamiVisits', color: '#2348b8', label: 'Umami' },
   ]
     .map((line) => {
       const points = series.map((point, index) => `${x(index)},${y(point[line.key])}`).join(' ');
@@ -301,8 +301,8 @@ function renderChart(series) {
 
   const first = series[0].date;
   const last = series[series.length - 1].date;
-  const labels = `<text x="${padding}" y="${height - 8}" fill="#8fa0b8" font-size="10">${shortDate(first)}</text>
-    <text x="${width - padding}" y="${height - 8}" fill="#8fa0b8" font-size="10" text-anchor="end">${shortDate(last)}</text>`;
+  const labels = `<text x="${padding}" y="${height - 8}" fill="#6b6457" font-size="10">${shortDate(first)}</text>
+    <text x="${width - padding}" y="${height - 8}" fill="#6b6457" font-size="10" text-anchor="end">${shortDate(last)}</text>`;
 
   return `
     <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Визиты Метрики и Umami за период">
@@ -311,8 +311,8 @@ function renderChart(series) {
       ${labels}
     </svg>
     <div class="legend">
-      <span><i class="dot" style="background:#5eead4"></i>Метрика</span>
-      <span><i class="dot" style="background:#93c5fd"></i>Umami</span>
+      <span><i class="dot" style="background:#b83a1c"></i>Метрика</span>
+      <span><i class="dot" style="background:#2348b8"></i>Umami</span>
     </div>`;
 }
 

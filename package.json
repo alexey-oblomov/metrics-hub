@@ -4,11 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Сводный дашборд метрик для приложений «Сто проектов»",
+  "packageManager": "pnpm@11.3.0",
   "scripts": {
     "dev": "node --watch src/server.ts",
     "start": "node src/server.ts",
     "sync": "node src/sync-cli.ts",
-    "test": "node --test --test-isolation=none test/metrics.test.ts test/store.test.ts test/config.test.ts test/server.test.ts",
+    "test": "node --test --test-isolation=none test/metrics.test.ts test/store.test.ts test/config.test.ts test/server.test.ts test/package-manager.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
