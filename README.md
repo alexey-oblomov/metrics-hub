@@ -6,6 +6,10 @@
 
 ![Дашборд](docs/dashboard.png)
 
+## Варианты дизайна
+
+Пять направлений на одних данных: [design-previews](design-previews/README.md). Там же HTML-макеты и скриншоты.
+
 ## Запуск
 
 ```powershell

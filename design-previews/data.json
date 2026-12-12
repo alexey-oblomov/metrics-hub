@@ -1,0 +1,1003 @@
+{
+  "days": 30,
+  "generatedAt": "2026-12-12T15:09:24.164Z",
+  "mode": "mock",
+  "apps": [
+    {
+      "id": "pdf-tools",
+      "name": "PDF-инструменты",
+      "domain": "kalknalog.ru/pdf-tools",
+      "metrics": {
+        "gsc": {
+          "search_clicks": 334,
+          "search_ctr": 0.85,
+          "search_impressions": 11965,
+          "search_position": 448.7
+        },
+        "metrika": {
+          "calc_result": 253,
+          "calc_started": 428,
+          "errors": 4,
+          "pageviews": 2644,
+          "users": 1352,
+          "visits": 1726
+        },
+        "umami": {
+          "calc_result": 143,
+          "calc_started": 246,
+          "pageviews": 1510,
+          "users": 807,
+          "visits": 1063
+        },
+        "webmaster": {
+          "search_clicks": 351,
+          "search_ctr": 0.92,
+          "search_impressions": 11422,
+          "search_position": 478.5
+        }
+      },
+      "series": [
+        {
+          "date": "2026-11-13",
+          "metrikaVisits": 72,
+          "umamiVisits": 42,
+          "searchClicks": 12,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-11-14",
+          "metrikaVisits": 53,
+          "umamiVisits": 32,
+          "searchClicks": 9,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-11-15",
+          "metrikaVisits": 53,
+          "umamiVisits": 29,
+          "searchClicks": 17,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-16",
+          "metrikaVisits": 73,
+          "umamiVisits": 45,
+          "searchClicks": 4,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-17",
+          "metrikaVisits": 73,
+          "umamiVisits": 47,
+          "searchClicks": 13,
+          "calcResult": 13
+        },
+        {
+          "date": "2026-11-18",
+          "metrikaVisits": 71,
+          "umamiVisits": 47,
+          "searchClicks": 5,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-11-19",
+          "metrikaVisits": 71,
+          "umamiVisits": 44,
+          "searchClicks": 3,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-11-20",
+          "metrikaVisits": 71,
+          "umamiVisits": 38,
+          "searchClicks": 17,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-21",
+          "metrikaVisits": 51,
+          "umamiVisits": 31,
+          "searchClicks": 13,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-11-22",
+          "metrikaVisits": 51,
+          "umamiVisits": 35,
+          "searchClicks": 10,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-11-23",
+          "metrikaVisits": 70,
+          "umamiVisits": 44,
+          "searchClicks": 11,
+          "calcResult": 15
+        },
+        {
+          "date": "2026-11-24",
+          "metrikaVisits": 70,
+          "umamiVisits": 49,
+          "searchClicks": 4,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-11-25",
+          "metrikaVisits": 70,
+          "umamiVisits": 40,
+          "searchClicks": 5,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-26",
+          "metrikaVisits": 70,
+          "umamiVisits": 42,
+          "searchClicks": 4,
+          "calcResult": 13
+        },
+        {
+          "date": "2026-11-27",
+          "metrikaVisits": 69,
+          "umamiVisits": 40,
+          "searchClicks": 12,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-28",
+          "metrikaVisits": 52,
+          "umamiVisits": 31,
+          "searchClicks": 13,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-29",
+          "metrikaVisits": 52,
+          "umamiVisits": 34,
+          "searchClicks": 13,
+          "calcResult": 6
+        },
+        {
+          "date": "2026-11-30",
+          "metrikaVisits": 42,
+          "umamiVisits": 21,
+          "searchClicks": 25,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-12-01",
+          "metrikaVisits": 53,
+          "umamiVisits": 29,
+          "searchClicks": 11,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-12-02",
+          "metrikaVisits": 54,
+          "umamiVisits": 37,
+          "searchClicks": 10,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-12-03",
+          "metrikaVisits": 54,
+          "umamiVisits": 32,
+          "searchClicks": 19,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-12-04",
+          "metrikaVisits": 52,
+          "umamiVisits": 35,
+          "searchClicks": 8,
+          "calcResult": 4
+        },
+        {
+          "date": "2026-12-05",
+          "metrikaVisits": 38,
+          "umamiVisits": 27,
+          "searchClicks": 10,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-12-06",
+          "metrikaVisits": 38,
+          "umamiVisits": 25,
+          "searchClicks": 14,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-12-07",
+          "metrikaVisits": 53,
+          "umamiVisits": 32,
+          "searchClicks": 16,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-12-08",
+          "metrikaVisits": 51,
+          "umamiVisits": 32,
+          "searchClicks": 7,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-12-09",
+          "metrikaVisits": 52,
+          "umamiVisits": 36,
+          "searchClicks": 7,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-12-10",
+          "metrikaVisits": 54,
+          "umamiVisits": 29,
+          "searchClicks": 22,
+          "calcResult": 10
+        },
+        {
+          "date": "2026-12-11",
+          "metrikaVisits": 54,
+          "umamiVisits": 33,
+          "searchClicks": 7,
+          "calcResult": 6
+        },
+        {
+          "date": "2026-12-12",
+          "metrikaVisits": 39,
+          "umamiVisits": 25,
+          "searchClicks": 13,
+          "calcResult": 8
+        }
+      ],
+      "lastSync": null
+    },
+    {
+      "id": "kalknalog",
+      "name": "Калкналог",
+      "domain": "kalknalog.ru",
+      "metrics": {
+        "gsc": {
+          "search_clicks": 334,
+          "search_ctr": 0.88,
+          "search_impressions": 11355,
+          "search_position": 478.3
+        },
+        "metrika": {
+          "calc_result": 241,
+          "calc_started": 418,
+          "errors": 1,
+          "pageviews": 2550,
+          "users": 1307,
+          "visits": 1681
+        },
+        "umami": {
+          "calc_result": 141,
+          "calc_started": 245,
+          "pageviews": 1460,
+          "users": 785,
+          "visits": 1030
+        },
+        "webmaster": {
+          "search_clicks": 305,
+          "search_ctr": 0.88,
+          "search_impressions": 10822,
+          "search_position": 404.3
+        }
+      },
+      "series": [
+        {
+          "date": "2026-11-13",
+          "metrikaVisits": 82,
+          "umamiVisits": 52,
+          "searchClicks": 21,
+          "calcResult": 17
+        },
+        {
+          "date": "2026-11-14",
+          "metrikaVisits": 58,
+          "umamiVisits": 39,
+          "searchClicks": 7,
+          "calcResult": 12
+        },
+        {
+          "date": "2026-11-15",
+          "metrikaVisits": 58,
+          "umamiVisits": 39,
+          "searchClicks": 3,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-16",
+          "metrikaVisits": 81,
+          "umamiVisits": 51,
+          "searchClicks": 18,
+          "calcResult": 16
+        },
+        {
+          "date": "2026-11-17",
+          "metrikaVisits": 81,
+          "umamiVisits": 44,
+          "searchClicks": 6,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-11-18",
+          "metrikaVisits": 83,
+          "umamiVisits": 50,
+          "searchClicks": 10,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-19",
+          "metrikaVisits": 83,
+          "umamiVisits": 51,
+          "searchClicks": 23,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-11-20",
+          "metrikaVisits": 58,
+          "umamiVisits": 31,
+          "searchClicks": 6,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-21",
+          "metrikaVisits": 41,
+          "umamiVisits": 21,
+          "searchClicks": 9,
+          "calcResult": 6
+        },
+        {
+          "date": "2026-11-22",
+          "metrikaVisits": 42,
+          "umamiVisits": 28,
+          "searchClicks": 8,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-11-23",
+          "metrikaVisits": 58,
+          "umamiVisits": 29,
+          "searchClicks": 15,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-11-24",
+          "metrikaVisits": 57,
+          "umamiVisits": 40,
+          "searchClicks": 15,
+          "calcResult": 10
+        },
+        {
+          "date": "2026-11-25",
+          "metrikaVisits": 57,
+          "umamiVisits": 29,
+          "searchClicks": 13,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-11-26",
+          "metrikaVisits": 57,
+          "umamiVisits": 33,
+          "searchClicks": 17,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-11-27",
+          "metrikaVisits": 57,
+          "umamiVisits": 37,
+          "searchClicks": 27,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-11-28",
+          "metrikaVisits": 40,
+          "umamiVisits": 27,
+          "searchClicks": 15,
+          "calcResult": 4
+        },
+        {
+          "date": "2026-11-29",
+          "metrikaVisits": 40,
+          "umamiVisits": 27,
+          "searchClicks": 7,
+          "calcResult": 6
+        },
+        {
+          "date": "2026-11-30",
+          "metrikaVisits": 56,
+          "umamiVisits": 31,
+          "searchClicks": 6,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-12-01",
+          "metrikaVisits": 52,
+          "umamiVisits": 27,
+          "searchClicks": 5,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-12-02",
+          "metrikaVisits": 52,
+          "umamiVisits": 32,
+          "searchClicks": 6,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-12-03",
+          "metrikaVisits": 52,
+          "umamiVisits": 33,
+          "searchClicks": 13,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-12-04",
+          "metrikaVisits": 53,
+          "umamiVisits": 34,
+          "searchClicks": 8,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-12-05",
+          "metrikaVisits": 38,
+          "umamiVisits": 22,
+          "searchClicks": 12,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-12-06",
+          "metrikaVisits": 38,
+          "umamiVisits": 26,
+          "searchClicks": 5,
+          "calcResult": 3
+        },
+        {
+          "date": "2026-12-07",
+          "metrikaVisits": 53,
+          "umamiVisits": 37,
+          "searchClicks": 7,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-12-08",
+          "metrikaVisits": 54,
+          "umamiVisits": 37,
+          "searchClicks": 11,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-12-09",
+          "metrikaVisits": 54,
+          "umamiVisits": 33,
+          "searchClicks": 6,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-12-10",
+          "metrikaVisits": 54,
+          "umamiVisits": 32,
+          "searchClicks": 13,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-12-11",
+          "metrikaVisits": 53,
+          "umamiVisits": 32,
+          "searchClicks": 8,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-12-12",
+          "metrikaVisits": 39,
+          "umamiVisits": 26,
+          "searchClicks": 14,
+          "calcResult": 5
+        }
+      ],
+      "lastSync": null
+    },
+    {
+      "id": "app-template",
+      "name": "Шаблон",
+      "domain": "alexey-oblomov.github.io/app-template",
+      "metrics": {
+        "gsc": {
+          "search_clicks": 323,
+          "search_ctr": 0.9400000000000001,
+          "search_impressions": 10567,
+          "search_position": 448.3
+        },
+        "metrika": {
+          "calc_result": 198,
+          "calc_started": 349,
+          "errors": 1,
+          "pageviews": 2159,
+          "users": 1106,
+          "visits": 1426
+        },
+        "umami": {
+          "calc_result": 112,
+          "calc_started": 200,
+          "pageviews": 1216,
+          "users": 646,
+          "visits": 855
+        },
+        "webmaster": {
+          "search_clicks": 271,
+          "search_ctr": 0.81,
+          "search_impressions": 10180,
+          "search_position": 437
+        }
+      },
+      "series": [
+        {
+          "date": "2026-11-13",
+          "metrikaVisits": 74,
+          "umamiVisits": 43,
+          "searchClicks": 19,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-14",
+          "metrikaVisits": 52,
+          "umamiVisits": 33,
+          "searchClicks": 16,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-11-15",
+          "metrikaVisits": 52,
+          "umamiVisits": 36,
+          "searchClicks": 3,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-11-16",
+          "metrikaVisits": 73,
+          "umamiVisits": 44,
+          "searchClicks": 11,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-17",
+          "metrikaVisits": 73,
+          "umamiVisits": 40,
+          "searchClicks": 3,
+          "calcResult": 12
+        },
+        {
+          "date": "2026-11-18",
+          "metrikaVisits": 72,
+          "umamiVisits": 42,
+          "searchClicks": 4,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-11-19",
+          "metrikaVisits": 72,
+          "umamiVisits": 46,
+          "searchClicks": 15,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-11-20",
+          "metrikaVisits": 43,
+          "umamiVisits": 28,
+          "searchClicks": 3,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-11-21",
+          "metrikaVisits": 31,
+          "umamiVisits": 19,
+          "searchClicks": 4,
+          "calcResult": 6
+        },
+        {
+          "date": "2026-11-22",
+          "metrikaVisits": 31,
+          "umamiVisits": 16,
+          "searchClicks": 23,
+          "calcResult": 3
+        },
+        {
+          "date": "2026-11-23",
+          "metrikaVisits": 43,
+          "umamiVisits": 24,
+          "searchClicks": 19,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-24",
+          "metrikaVisits": 42,
+          "umamiVisits": 24,
+          "searchClicks": 7,
+          "calcResult": 6
+        },
+        {
+          "date": "2026-11-25",
+          "metrikaVisits": 42,
+          "umamiVisits": 23,
+          "searchClicks": 16,
+          "calcResult": 4
+        },
+        {
+          "date": "2026-11-26",
+          "metrikaVisits": 42,
+          "umamiVisits": 28,
+          "searchClicks": 6,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-11-27",
+          "metrikaVisits": 42,
+          "umamiVisits": 22,
+          "searchClicks": 11,
+          "calcResult": 4
+        },
+        {
+          "date": "2026-11-28",
+          "metrikaVisits": 32,
+          "umamiVisits": 16,
+          "searchClicks": 7,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-11-29",
+          "metrikaVisits": 32,
+          "umamiVisits": 16,
+          "searchClicks": 4,
+          "calcResult": 4
+        },
+        {
+          "date": "2026-11-30",
+          "metrikaVisits": 69,
+          "umamiVisits": 41,
+          "searchClicks": 13,
+          "calcResult": 12
+        },
+        {
+          "date": "2026-12-01",
+          "metrikaVisits": 36,
+          "umamiVisits": 25,
+          "searchClicks": 9,
+          "calcResult": 6
+        },
+        {
+          "date": "2026-12-02",
+          "metrikaVisits": 35,
+          "umamiVisits": 19,
+          "searchClicks": 15,
+          "calcResult": 4
+        },
+        {
+          "date": "2026-12-03",
+          "metrikaVisits": 35,
+          "umamiVisits": 21,
+          "searchClicks": 8,
+          "calcResult": 6
+        },
+        {
+          "date": "2026-12-04",
+          "metrikaVisits": 36,
+          "umamiVisits": 19,
+          "searchClicks": 20,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-12-05",
+          "metrikaVisits": 26,
+          "umamiVisits": 18,
+          "searchClicks": 5,
+          "calcResult": 3
+        },
+        {
+          "date": "2026-12-06",
+          "metrikaVisits": 26,
+          "umamiVisits": 16,
+          "searchClicks": 20,
+          "calcResult": 2
+        },
+        {
+          "date": "2026-12-07",
+          "metrikaVisits": 36,
+          "umamiVisits": 23,
+          "searchClicks": 12,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-12-08",
+          "metrikaVisits": 89,
+          "umamiVisits": 59,
+          "searchClicks": 17,
+          "calcResult": 18
+        },
+        {
+          "date": "2026-12-09",
+          "metrikaVisits": 89,
+          "umamiVisits": 51,
+          "searchClicks": 7,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-12-10",
+          "metrikaVisits": 37,
+          "umamiVisits": 19,
+          "searchClicks": 7,
+          "calcResult": 4
+        },
+        {
+          "date": "2026-12-11",
+          "metrikaVisits": 37,
+          "umamiVisits": 27,
+          "searchClicks": 10,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-12-12",
+          "metrikaVisits": 27,
+          "umamiVisits": 17,
+          "searchClicks": 9,
+          "calcResult": 2
+        }
+      ],
+      "lastSync": null
+    },
+    {
+      "id": "unit-economics",
+      "name": "Юнит-экономика",
+      "domain": "kalknalog.ru/unit-economics",
+      "metrics": {
+        "gsc": {
+          "search_clicks": 314,
+          "search_ctr": 0.86,
+          "search_impressions": 10978,
+          "search_position": 454.6
+        },
+        "metrika": {
+          "calc_result": 308,
+          "calc_started": 531,
+          "errors": 2,
+          "pageviews": 3216,
+          "users": 1642,
+          "visits": 2099
+        },
+        "umami": {
+          "calc_result": 177,
+          "calc_started": 304,
+          "pageviews": 1834,
+          "users": 982,
+          "visits": 1291
+        },
+        "webmaster": {
+          "search_clicks": 291,
+          "search_ctr": 0.88,
+          "search_impressions": 9624,
+          "search_position": 443.1
+        }
+      },
+      "series": [
+        {
+          "date": "2026-11-13",
+          "metrikaVisits": 50,
+          "umamiVisits": 29,
+          "searchClicks": 6,
+          "calcResult": 10
+        },
+        {
+          "date": "2026-11-14",
+          "metrikaVisits": 36,
+          "umamiVisits": 24,
+          "searchClicks": 4,
+          "calcResult": 3
+        },
+        {
+          "date": "2026-11-15",
+          "metrikaVisits": 36,
+          "umamiVisits": 23,
+          "searchClicks": 13,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-11-16",
+          "metrikaVisits": 51,
+          "umamiVisits": 28,
+          "searchClicks": 5,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-11-17",
+          "metrikaVisits": 51,
+          "umamiVisits": 31,
+          "searchClicks": 22,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-18",
+          "metrikaVisits": 51,
+          "umamiVisits": 26,
+          "searchClicks": 6,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-11-19",
+          "metrikaVisits": 51,
+          "umamiVisits": 34,
+          "searchClicks": 3,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-11-20",
+          "metrikaVisits": 80,
+          "umamiVisits": 53,
+          "searchClicks": 3,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-11-21",
+          "metrikaVisits": 58,
+          "umamiVisits": 41,
+          "searchClicks": 8,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-11-22",
+          "metrikaVisits": 58,
+          "umamiVisits": 37,
+          "searchClicks": 7,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-23",
+          "metrikaVisits": 81,
+          "umamiVisits": 47,
+          "searchClicks": 9,
+          "calcResult": 10
+        },
+        {
+          "date": "2026-11-24",
+          "metrikaVisits": 81,
+          "umamiVisits": 42,
+          "searchClicks": 11,
+          "calcResult": 16
+        },
+        {
+          "date": "2026-11-25",
+          "metrikaVisits": 81,
+          "umamiVisits": 44,
+          "searchClicks": 23,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-11-26",
+          "metrikaVisits": 81,
+          "umamiVisits": 54,
+          "searchClicks": 6,
+          "calcResult": 14
+        },
+        {
+          "date": "2026-11-27",
+          "metrikaVisits": 82,
+          "umamiVisits": 48,
+          "searchClicks": 12,
+          "calcResult": 7
+        },
+        {
+          "date": "2026-11-28",
+          "metrikaVisits": 56,
+          "umamiVisits": 33,
+          "searchClicks": 7,
+          "calcResult": 10
+        },
+        {
+          "date": "2026-11-29",
+          "metrikaVisits": 57,
+          "umamiVisits": 34,
+          "searchClicks": 19,
+          "calcResult": 6
+        },
+        {
+          "date": "2026-11-30",
+          "metrikaVisits": 81,
+          "umamiVisits": 54,
+          "searchClicks": 6,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-12-01",
+          "metrikaVisits": 87,
+          "umamiVisits": 56,
+          "searchClicks": 16,
+          "calcResult": 17
+        },
+        {
+          "date": "2026-12-02",
+          "metrikaVisits": 87,
+          "umamiVisits": 59,
+          "searchClicks": 3,
+          "calcResult": 11
+        },
+        {
+          "date": "2026-12-03",
+          "metrikaVisits": 87,
+          "umamiVisits": 59,
+          "searchClicks": 19,
+          "calcResult": 18
+        },
+        {
+          "date": "2026-12-04",
+          "metrikaVisits": 88,
+          "umamiVisits": 56,
+          "searchClicks": 4,
+          "calcResult": 18
+        },
+        {
+          "date": "2026-12-05",
+          "metrikaVisits": 64,
+          "umamiVisits": 45,
+          "searchClicks": 10,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-12-06",
+          "metrikaVisits": 63,
+          "umamiVisits": 34,
+          "searchClicks": 15,
+          "calcResult": 5
+        },
+        {
+          "date": "2026-12-07",
+          "metrikaVisits": 88,
+          "umamiVisits": 63,
+          "searchClicks": 17,
+          "calcResult": 13
+        },
+        {
+          "date": "2026-12-08",
+          "metrikaVisits": 89,
+          "umamiVisits": 60,
+          "searchClicks": 8,
+          "calcResult": 13
+        },
+        {
+          "date": "2026-12-09",
+          "metrikaVisits": 89,
+          "umamiVisits": 46,
+          "searchClicks": 6,
+          "calcResult": 9
+        },
+        {
+          "date": "2026-12-10",
+          "metrikaVisits": 86,
+          "umamiVisits": 49,
+          "searchClicks": 16,
+          "calcResult": 8
+        },
+        {
+          "date": "2026-12-11",
+          "metrikaVisits": 87,
+          "umamiVisits": 51,
+          "searchClicks": 22,
+          "calcResult": 14
+        },
+        {
+          "date": "2026-12-12",
+          "metrikaVisits": 62,
+          "umamiVisits": 31,
+          "searchClicks": 8,
+          "calcResult": 14
+        }
+      ],
+      "lastSync": null
+    }
+  ],
+  "totals": {
+    "apps": 4,
+    "metrikaVisits": 6932,
+    "umamiVisits": 4239,
+    "calcResult": 1000,
+    "searchClicks": 1305,
+    "errors": 8
+  }
+}
