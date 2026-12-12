@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070d18" />
+    <title>Метрики — Сто проектов</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">М</span>
+        <span class="brand-text">
+          <strong>Метрики</strong>
+          <small>Сто проектов</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span id="mode" class="badge">демо</span>
+        <button id="sync" class="button" type="button">Синхронизировать</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Сводка</p>
+          <h1>Все приложения<br />на одном экране</h1>
+          <p class="lead">
+            Трафик, цели и поиск из Метрики, Umami и Search Console. Без прыжков по кабинетам.
+          </p>
+        </div>
+        <div class="range" role="group" aria-label="Период">
+          <button type="button" data-days="7">7 дней</button>
+          <button type="button" data-days="30" class="active">30 дней</button>
+          <button type="button" data-days="90">90 дней</button>
+        </div>
+      </section>
+
+      <section id="summary" class="cards" aria-live="polite"></section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Приложения</h2>
+            <p id="status" class="muted">Загрузка…</p>
+          </div>
+          <span id="updated" class="muted"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Приложение</th>
+                <th>Метрика</th>
+                <th>Umami</th>
+                <th>Цели</th>
+                <th>Поиск</th>
+                <th>Ошибки</th>
+                <th>Синк</th>
+              </tr>
+            </thead>
+            <tbody id="apps-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="footnote">
+        Метрика и Umami — два независимых источника, их цифры не суммируются. GSC — поиск, а не
+        трафик. В демо-режиме данные сгенерированы локально.
+      </p>
+    </main>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="modal-close" class="icon-button" type="button" aria-label="Закрыть">×</button>
+        <p id="modal-domain" class="eyebrow"></p>
+        <h2 id="modal-title"></h2>
+        <div id="modal-cards" class="cards"></div>
+        <div id="modal-chart" class="chart"></div>
+        <div id="modal-sources" class="sources"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

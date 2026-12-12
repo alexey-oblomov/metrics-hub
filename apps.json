@@ -1,0 +1,46 @@
+[
+  {
+    "id": "kalknalog",
+    "name": "Калкналог",
+    "domain": "kalknalog.ru",
+    "sources": {
+      "metrika": { "counterId": "114845830" },
+      "umami": { "websiteId": "ab7920e8" },
+      "gsc": { "siteUrl": "sc-domain:kalknalog.ru" },
+      "webmaster": { "hostId": "https:kalknalog.ru:443" }
+    }
+  },
+  {
+    "id": "app-template",
+    "name": "Шаблон",
+    "domain": "alexey-oblomov.github.io/app-template",
+    "sources": {
+      "metrika": { "counterId": "00000001" },
+      "umami": { "websiteId": "template" },
+      "gsc": { "siteUrl": "sc-domain:example.ru" },
+      "webmaster": { "hostId": "https:example.ru:443" }
+    }
+  },
+  {
+    "id": "unit-economics",
+    "name": "Юнит-экономика",
+    "domain": "kalknalog.ru/unit-economics",
+    "sources": {
+      "metrika": { "counterId": "00000002" },
+      "umami": { "websiteId": "unit-economics" },
+      "gsc": { "siteUrl": "sc-domain:unit-economics.ru" },
+      "webmaster": { "hostId": "https:unit-economics.ru:443" }
+    }
+  },
+  {
+    "id": "pdf-tools",
+    "name": "PDF-инструменты",
+    "domain": "kalknalog.ru/pdf-tools",
+    "sources": {
+      "metrika": { "counterId": "00000003" },
+      "umami": { "websiteId": "pdf-tools" },
+      "gsc": { "siteUrl": "sc-domain:pdf-tools.ru" },
+      "webmaster": { "hostId": "https:pdf-tools.ru:443" }
+    }
+  }
+]
