@@ -60,7 +60,7 @@ Mission Control: тёмный фон `#0b1120`, панели `#111827`, янта
 
 - `YANDEX_METRIKA_TOKEN` — OAuth-приложение с `metrika:read`.
 - `YANDEX_WEBMASTER_TOKEN` — OAuth-приложение Вебмастера.
-- `UMAMI_API_KEY` — Umami Cloud → Settings → API keys.
+- `UMAMI_API_KEY` — Umami Cloud → Settings → API keys. Ключ доступен только на Pro, $20/мес; на Hobby API нет.
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` — OAuth Search Console.
 - `GOOGLE_SERVICE_ACCOUNT_JSON` — альтернатива OAuth; service account должен быть владельцем/пользователем GSC.
 
