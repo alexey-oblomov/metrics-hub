@@ -72,6 +72,8 @@ describe('parseApps', () => {
     const apps = loadApps('apps.json');
     assert.ok(apps.length >= 4);
     assert.equal(apps[0].id, 'kalknalog');
+    assert.equal(apps.find((app) => app.id === 'kalknalog')?.demo, undefined);
+    assert.equal(apps.find((app) => app.id === 'app-template')?.demo, true);
   });
 });
 

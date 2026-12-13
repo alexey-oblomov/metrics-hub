@@ -79,6 +79,22 @@ describe('MetricsStore', () => {
     store.close();
   });
 
+  it('фильтрует приложения по visibleAppIds', () => {
+    const store = seededStore();
+    const overview = store.overview(7, 'live', END, ['one']);
+    assert.deepEqual(overview.apps.map((app) => app.id), ['one']);
+    store.close();
+  });
+
+  it('удаляет метрики одного источника перед live-синком', () => {
+    const store = seededStore();
+    store.deleteMetricsForAppSource('one', 'metrika');
+    const app = store.overview(30, 'mock', END).apps.find((item) => item.id === 'one');
+    assert.equal(app?.metrics.metrika, undefined);
+    assert.ok((app?.metrics.umami?.visits ?? 0) > 0);
+    store.close();
+  });
+
   it('CTR пересчитывается как отношение, позиция усредняется', () => {
     const store = new MetricsStore();
     store.upsertApps(apps);

@@ -149,21 +149,29 @@ export class MetricsStore {
     });
   }
 
+  deleteMetricsForAppSource(appId: string, source: SourceKind): void {
+    this.db
+      .prepare('DELETE FROM daily_metrics WHERE app_id = ? AND source = ?')
+      .run(appId, source);
+  }
+
   seedIfEmpty(apps: AppConfig[], days = 90, end = new Date()): boolean {
     if (this.countMetrics() > 0) return false;
     this.replaceMetrics(generateMockMetricsForApps(apps, days, end));
     return true;
   }
 
-  overview(days = 30, mode: SyncMode = 'mock', now = new Date()): Overview {
+  overview(days = 30, mode: SyncMode = 'mock', now = new Date(), visibleAppIds?: string[]): Overview {
     const safeDays = Math.max(1, Math.min(365, Math.floor(days)));
     const dates = dateRange(safeDays, now);
     const from = dates[0];
     const to = dates[dates.length - 1];
 
-    const appRows = this.db
-      .prepare('SELECT id, name, domain FROM apps ORDER BY name')
-      .all() as unknown as AppRow[];
+    const appRows = (
+      this.db
+        .prepare('SELECT id, name, domain FROM apps ORDER BY name')
+        .all() as unknown as AppRow[]
+    ).filter((app) => !visibleAppIds || visibleAppIds.includes(app.id));
 
     const metricRows = this.db
       .prepare(
@@ -292,8 +300,14 @@ export class MetricsStore {
     };
   }
 
-  appOverview(id: string, days = 30, mode: SyncMode = 'mock', now = new Date()): AppOverview | null {
-    return this.overview(days, mode, now).apps.find((app) => app.id === id) ?? null;
+  appOverview(
+    id: string,
+    days = 30,
+    mode: SyncMode = 'mock',
+    now = new Date(),
+    visibleAppIds?: string[],
+  ): AppOverview | null {
+    return this.overview(days, mode, now, visibleAppIds).apps.find((app) => app.id === id) ?? null;
   }
 
   startSync(mode: SyncMode): number {

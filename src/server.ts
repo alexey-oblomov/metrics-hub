@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadApps } from './config.ts';
 import { MetricsStore } from './db.ts';
+import { loadEnv } from './env.ts';
 import { runSync } from './sync.ts';
 import type { AppConfig, SyncMode } from './types.ts';
 
@@ -72,7 +73,9 @@ function serveStatic(
 }
 
 export function createMetricsServer(options: ServerOptions): Server {
-  const { store, apps, mode, publicDir } = options;
+  const { store, mode, publicDir } = options;
+  const apps = mode === 'live' ? options.apps.filter((app) => !app.demo) : options.apps;
+  const visibleAppIds = apps.map((app) => app.id);
 
   return createServer(async (request, response) => {
     try {
@@ -91,7 +94,11 @@ export function createMetricsServer(options: ServerOptions): Server {
       }
 
       if (pathname === '/api/overview' && request.method === 'GET') {
-        sendJson(response, 200, store.overview(parseDays(url.searchParams.get('days')), mode));
+        sendJson(
+          response,
+          200,
+          store.overview(parseDays(url.searchParams.get('days')), mode, new Date(), visibleAppIds),
+        );
         return;
       }
 
@@ -101,6 +108,8 @@ export function createMetricsServer(options: ServerOptions): Server {
           decodeURIComponent(appMatch[1]),
           parseDays(url.searchParams.get('days')),
           mode,
+          new Date(),
+          visibleAppIds,
         );
         if (!app) {
           sendJson(response, 404, { error: 'Приложение не найдено' });
@@ -111,7 +120,7 @@ export function createMetricsServer(options: ServerOptions): Server {
       }
 
       if (pathname === '/api/sync' && request.method === 'POST') {
-        const result = runSync(store, apps, mode);
+        const result = await runSync(store, apps, mode);
         sendJson(response, result.status === 'ok' ? 200 : 501, result);
         return;
       }
@@ -140,6 +149,7 @@ function main(): void {
   const root = process.cwd();
   const dataDir = path.join(root, 'data');
   mkdirSync(dataDir, { recursive: true });
+  loadEnv(path.join(root, '.env'));
 
   const apps = loadApps(path.join(root, 'apps.json'));
   const store = new MetricsStore(path.join(dataDir, 'metrics.db'));

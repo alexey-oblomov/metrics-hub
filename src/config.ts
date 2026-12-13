@@ -43,6 +43,9 @@ export function parseApps(raw: unknown): AppConfig[] {
     if (seen.has(id)) fail(`id «${id}» повторяется`);
     if (!name) fail(`у ${id} пустое name`);
     if (!domain) fail(`у ${id} пустой domain`);
+    if (value.demo !== undefined && typeof value.demo !== 'boolean') {
+      fail(`у ${id} demo должен быть boolean`);
+    }
 
     const rawSources = value.sources;
     if (!rawSources || typeof rawSources !== 'object' || Array.isArray(rawSources)) {
@@ -70,7 +73,7 @@ export function parseApps(raw: unknown): AppConfig[] {
     if (Object.keys(sources).length === 0) fail(`у ${id} нет ни одного источника`);
 
     seen.add(id);
-    apps.push({ id, name, domain, sources });
+    apps.push({ id, name, domain, sources, ...(value.demo === true ? { demo: true } : {}) });
   }
 
   return apps;

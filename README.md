@@ -64,6 +64,19 @@ Mission Control: тёмный фон `#0b1120`, панели `#111827`, янта
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` — OAuth Search Console.
 - `GOOGLE_SERVICE_ACCOUNT_JSON` — альтернатива OAuth; service account должен быть владельцем/пользователем GSC.
 
+## Live-режим
+
+Сейчас live умеет только Метрику:
+
+```env
+METRICS_MODE=live
+YANDEX_METRIKA_TOKEN=...
+```
+
+`pnpm sync` забирает дневные визиты и цели через Management и Reporting API. Приложения с `"demo": true` в `apps.json` в live не синхронизируются и не показываются.
+
+Чтобы `calc_started` и `calc_result` были не нулями, в Метрике нужны цели типа JavaScript-событие с такими идентификаторами. `js_error` уже есть как «Ошибка JS».
+
 ## API
 
 | Метод | Что делает |

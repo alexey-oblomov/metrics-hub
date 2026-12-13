@@ -14,6 +14,7 @@
     "id": "app-template",
     "name": "Шаблон",
     "domain": "alexey-oblomov.github.io/app-template",
+    "demo": true,
     "sources": {
       "metrika": { "counterId": "00000001" },
       "umami": { "websiteId": "template" },
@@ -25,6 +26,7 @@
     "id": "unit-economics",
     "name": "Юнит-экономика",
     "domain": "kalknalog.ru/unit-economics",
+    "demo": true,
     "sources": {
       "metrika": { "counterId": "00000002" },
       "umami": { "websiteId": "unit-economics" },
@@ -36,6 +38,7 @@
     "id": "pdf-tools",
     "name": "PDF-инструменты",
     "domain": "kalknalog.ru/pdf-tools",
+    "demo": true,
     "sources": {
       "metrika": { "counterId": "00000003" },
       "umami": { "websiteId": "pdf-tools" },

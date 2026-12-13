@@ -10,6 +10,7 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: 'sh
 const els = {
   mode: $('#mode'),
   sync: $('#sync'),
+  unitCode: $('#unit-code'),
   periodLabel: $('#period-label'),
   periodDays: $('#period-days'),
   heroTotal: $('#hero-total'),
@@ -37,6 +38,7 @@ const n = (value) => (Number.isFinite(Number(value)) ? Number(value) : 0);
 const int = (value) => numberFormat.format(Math.round(n(value)));
 const pct = (value) => `${percentFormat.format(n(value) * 100)}%`;
 const pos = (value) => percentFormat.format(n(value));
+const hasSource = (data, source) => data.apps.some((app) => Boolean(app.metrics[source]));
 
 const escapeHtml = (value) =>
   String(value).replace(
@@ -112,10 +114,16 @@ function sparkline(series, color = '#FFB800') {
 
 function renderSummary(data) {
   const totals = data.totals;
+  const hasUmami = hasSource(data, 'umami');
+  const hasGsc = hasSource(data, 'gsc');
   const readouts = [
-    { label: 'UMAMI / VISITS', value: int(totals.umamiVisits), className: 'cyan' },
+    {
+      label: 'UMAMI / VISITS',
+      value: hasUmami ? int(totals.umamiVisits) : '—',
+      className: 'cyan',
+    },
     { label: 'CALC_RESULT', value: int(totals.calcResult), className: '' },
-    { label: 'GSC / CLICKS', value: int(totals.searchClicks), className: 'green' },
+    { label: 'GSC / CLICKS', value: hasGsc ? int(totals.searchClicks) : '—', className: 'green' },
   ];
 
   els.summary.innerHTML = readouts
@@ -138,10 +146,13 @@ function renderTable(data) {
   els.body.innerHTML = data.apps
     .map((app) => {
       const metrika = app.metrics.metrika ?? {};
-      const umami = app.metrics.umami ?? {};
-      const gsc = app.metrics.gsc ?? {};
+      const umami = app.metrics.umami;
+      const gsc = app.metrics.gsc;
       const errors = n(metrika.errors);
       const statusClass = errors > 2 ? 'bad' : errors > 0 ? 'warn' : '';
+      const umamiValue = umami ? int(umami.visits) : '—';
+      const searchValue = gsc ? int(gsc.search_clicks) : '—';
+      const impressions = gsc ? int(gsc.search_impressions) : '—';
       return `
         <tr data-app="${escapeHtml(app.id)}" tabindex="0" aria-label="Открыть ${escapeHtml(app.name)}">
           <td class="name">
@@ -150,9 +161,9 @@ function renderTable(data) {
             <small>${escapeHtml(app.domain)}</small>
           </td>
           <td>${int(metrika.visits)}</td>
-          <td>${int(umami.visits)}</td>
+          <td>${umamiValue}</td>
           <td>${int(metrika.calc_result)}</td>
-          <td class="search">${int(gsc.search_clicks)}<small>${int(gsc.search_impressions)} показов</small></td>
+          <td class="search">${searchValue}<small>${impressions} показов</small></td>
           <td>${int(errors)}</td>
         </tr>`;
     })
@@ -180,6 +191,7 @@ function render() {
   els.mode.closest('.console-status')?.classList.toggle('live', data.mode === 'live');
   els.mode.title =
     data.mode === 'live' ? 'Реальные данные из API' : 'Демо-данные, API ещё не подключены';
+  els.unitCode.textContent = `MC / ${String(data.apps.length).padStart(2, '0')}`;
   els.periodLabel.textContent = `${data.days} DAY WINDOW`;
   els.periodDays.textContent = data.days;
   els.heroTotal.textContent = int(totals.metrikaVisits);
@@ -199,7 +211,8 @@ function render() {
     : '0%';
   els.errorsTotal.textContent = int(totals.errors);
 
-  setStatus(`${data.apps.length} UNITS / ${data.days} DAYS`);
+  const unitLabel = data.apps.length === 1 ? 'UNIT' : 'UNITS';
+  setStatus(`${data.apps.length} ${unitLabel} / ${data.days} DAYS`);
   els.updated.textContent = `GENERATED / ${dateTime(data.generatedAt)}`;
 }
 
@@ -264,12 +277,13 @@ function openApp(id) {
 
   const metrika = app.metrics.metrika ?? {};
   const umami = app.metrics.umami ?? {};
-  const gsc = app.metrics.gsc ?? {};
+  const gsc = app.metrics.gsc;
+  const searchValue = gsc ? int(gsc.search_clicks) : '—';
 
   els.modalCards.innerHTML = [
     { label: 'VISITS', value: int(n(metrika.visits) + n(umami.visits)), hint: 'METRIKA + UMAMI' },
     { label: 'CALC_RESULT', value: int(metrika.calc_result), hint: 'GOALS' },
-    { label: 'SEARCH', value: int(gsc.search_clicks), hint: 'GSC CLICKS' },
+    { label: 'SEARCH', value: searchValue, hint: 'GSC CLICKS' },
     { label: 'ERRORS', value: int(metrika.errors), hint: 'JS_ERROR' },
   ]
     .map(

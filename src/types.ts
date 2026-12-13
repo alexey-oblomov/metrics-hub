@@ -7,6 +7,8 @@ export interface AppConfig {
   name: string;
   domain: string;
   sources: Partial<Record<SourceKind, Record<string, string>>>;
+  /** Демо-заготовка: в live-режиме не синхронизируется и не показывается. */
+  demo?: boolean;
 }
 
 export interface DailyMetric {

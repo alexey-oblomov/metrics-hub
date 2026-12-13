@@ -9,7 +9,7 @@
     "dev": "node --watch src/server.ts",
     "start": "node src/server.ts",
     "sync": "node src/sync-cli.ts",
-    "test": "node --test --test-isolation=none test/metrics.test.ts test/store.test.ts test/config.test.ts test/server.test.ts test/package-manager.test.ts test/ui-conventions.test.ts",
+    "test": "node --test --test-isolation=none test/metrics.test.ts test/store.test.ts test/config.test.ts test/server.test.ts test/package-manager.test.ts test/ui-conventions.test.ts test/env.test.ts test/metrica.test.ts test/sync.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
