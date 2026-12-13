@@ -6,6 +6,10 @@
 
 ![Дашборд](docs/dashboard.png)
 
+Live-режим с реальной Метрикой:
+
+![Live](docs/dashboard-live.png)
+
 ## Варианты дизайна
 
 Пять направлений на одних данных: [design-previews](design-previews/README.md). Там же HTML-макеты и скриншоты.
